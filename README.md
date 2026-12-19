@@ -1,55 +1,94 @@
-# Calculator
+<p align="center">
+  <img src=".github/assets/banner.svg" alt="Calculator — a premium dark-mode calculator for Android, built with React and Capacitor" width="100%">
+</p>
 
-Screen 1 ডিজাইনের মতো প্রিমিয়াম ডার্ক UI সহ সাধারণ মোবাইল ক্যালকুলেটর। React + Vite + Capacitor দিয়ে Android APK তৈরি করা যায়।
+<h1 align="center">Calculator</h1>
 
-## ফোনে GitHub থেকে ডাউনলোড
+<p align="center">
+  <b>A premium dark-mode calculator for Android, built with React, Vite and Capacitor.</b>
+</p>
 
-1. কোড GitHub-এ push করুন (নিচের গাইড)  
-2. `v1.0.0` ট্যাগ push করলে Actions স্বয়ংক্রিয় **Release + APK** বানাবে  
-3. ফোনের ব্রাউজারে খুলুন:
+<p align="center">
+  <a href="https://github.com/Mostafijemon24/Calculator/releases/latest"><img src="https://img.shields.io/github/v/release/Mostafijemon24/Calculator?label=Download%20APK&logo=android&color=3DDC84" alt="Download the latest APK"></a>
+  <a href="https://github.com/Mostafijemon24/Calculator/actions/workflows/release-apk.yml"><img src="https://github.com/Mostafijemon24/Calculator/actions/workflows/release-apk.yml/badge.svg" alt="Build and release APK"></a>
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19">
+  <img src="https://img.shields.io/badge/Capacitor-7-119EFF?logo=capacitor&logoColor=white" alt="Capacitor 7">
+  <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT licence"></a>
+</p>
 
-   [github.com/Mostafijemon24/premium-calculator/releases/latest](https://github.com/Mostafijemon24/premium-calculator/releases/latest)
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#download">Download</a> ·
+  <a href="#run-it-locally">Run locally</a> ·
+  <a href="#build-the-android-apk">Build the APK</a> ·
+  <a href="#বাংলায়-দ্রুত-শুরু">বাংলা</a>
+</p>
 
-4. **Calculator.apk** ডাউনলোড → ইনস্টল করুন  
+<p align="center">
+  <img src=".github/assets/screenshot.png" alt="Calculator running on a phone: dark keypad with AC, backspace, percent and the four operators" width="300">
+</p>
 
-[![Download APK](https://img.shields.io/github/v/release/Mostafijemon24/premium-calculator?label=Download%20APK)](https://github.com/Mostafijemon24/premium-calculator/releases/latest)
+## Features
 
-বিস্তারিত ধাপ: **[GITHUB-RELEASE.md](./GITHUB-RELEASE.md)**
+- **Four operations** — add, subtract, multiply and divide, with a live expression preview.
+- **AC, backspace and percent (%)** keys, plus decimal input.
+- **Calculation history** saved on the device (`localStorage`), opened from the history icon.
+- **Safe maths** — division by zero shows `Error` instead of `Infinity`; results are rounded to 12 significant digits so `0.1 + 0.2` reads `0.3`.
+- **Mobile-first layout** — large touch targets and safe-area padding for notched phones.
+- **Native Android app** through Capacitor, with automatic APK releases from GitHub Actions.
 
-## বৈশিষ্ট্য
+## Download
 
-- যোগ, বিয়োগ, গুণ, ভাগ
-- AC, Backspace, শতাংশ (%)
-- দশমিক সংখ্যা
-- গণনার ইতিহাস (localStorage)
-- মোবাইল সেফ-এরিয়া ও টাচ-ফ্রেন্ডলি বাটন
+Open the [latest release](https://github.com/Mostafijemon24/Calculator/releases/latest) on your phone, download **`Calculator.apk`** and install it. Android will ask you to allow installs from your browser the first time.
 
-## ওয়েবে চালানো
+## Tech stack
+
+| Layer | Choice |
+| --- | --- |
+| UI | React 19 + TypeScript, Tailwind CSS 4, shadcn/ui button primitives |
+| Build | Vite 7 |
+| Native shell | Capacitor 7 (Android), app ID `com.premium.calculator` |
+| CI / release | GitHub Actions builds a release APK for every `v*` tag |
+
+## Run it locally
+
+Requirements: Node.js 20+.
 
 ```bash
-cd G:\Calculator
+git clone https://github.com/Mostafijemon24/Calculator.git
+cd Calculator
 npm install
-npm run dev
+npm run dev          # http://localhost:5173
 ```
 
-ব্রাউজারে `http://localhost:5173` খুলুন।
+## Build the Android APK
 
-## Android APK তৈরি
+Requirements: [Android Studio](https://developer.android.com/studio) with the Android SDK, and a JDK (Android Studio's bundled `jbr` works).
 
-**প্রয়োজন:** [Node.js](https://nodejs.org), [Android Studio](https://developer.android.com/studio) (SDK একবার সিঙ্ক করুন)
-
-### সবচেয়ে সহজ (সুপারিশ)
-
-```powershell
-cd G:\Calculator
-npm run android:apk
+```bash
+npm run cap:sync                 # build the web app and copy it into android/
+cd android && ./gradlew assembleDebug
+# APK: android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-স্ক্রিপ্ট নিজে Android Studio-র Java (`jbr`) ও SDK খুঁজে `local.properties` লিখে APK বানাবে।
+On Windows, `npm run android:apk` finds Android Studio's JDK and SDK for you and writes `local.properties`. To open the project in Android Studio (for a signed release build), run `npm run cap:android`.
 
-### `JAVA_HOME is not set` এর সমাধান
+### Automatic releases
 
-Android Studio ইনস্টল থাকলে **এক লাইনে** (শুধু এই টার্মিনাল সেশন):
+Pushing a version tag builds the APK on GitHub and attaches it to a release:
+
+```bash
+git tag v1.0.4
+git push origin v1.0.4
+```
+
+Step-by-step notes are in [GITHUB-RELEASE.md](GITHUB-RELEASE.md).
+
+<details>
+<summary><b>Troubleshooting</b></summary>
+
+**`JAVA_HOME is not set`** — point it at Android Studio's JDK for the current terminal:
 
 ```powershell
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
@@ -57,49 +96,63 @@ $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
 $env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
 ```
 
-চিরস্থায়ী সেট (PowerShell **Administrator**):
-
-```powershell
-[System.Environment]::SetEnvironmentVariable("JAVA_HOME", "C:\Program Files\Android\Android Studio\jbr", "User")
-[System.Environment]::SetEnvironmentVariable("ANDROID_HOME", "$env:LOCALAPPDATA\Android\Sdk", "User")
-```
-
-টার্মিনাল/Cursor **বন্ধ করে আবার খুলুন**, তারপর:
-
-```powershell
-cd G:\Calculator\android
-.\gradlew assembleDebug
-```
-
-### `SDK location not found` এর সমাধান
-
-`G:\Calculator\android\local.properties` ফাইলে (এক লাইন):
+**`SDK location not found`** — create `android/local.properties` with one line:
 
 ```properties
 sdk.dir=C\:\\Users\\YOUR_USER\\AppData\\Local\\Android\\Sdk
 ```
 
-(`YOUR_USER` আপনার Windows ইউজারনেম)
+</details>
 
-অথবা Android Studio → **SDK Manager** থেকে SDK একবার ইনস্টল করুন।
+## Scripts
 
-APK পাওয়া যাবে: `android\app\build\outputs\apk\debug\app-debug.apk`
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the Vite dev server |
+| `npm run build` | Type-check and build for production |
+| `npm run lint` | Run ESLint |
+| `npm run cap:sync` | Build and sync the web app into the Android project |
+| `npm run cap:android` | Sync, then open the project in Android Studio |
+| `npm run android:apk` | Build a debug APK (Windows, PowerShell) |
+| `npm run generate:icons` | Regenerate the app icons |
 
-### Release APK (প্রকাশের জন্য)
+## Project structure
 
-Android Studio খুলুন:
-
-```bash
-npm run cap:android
+```text
+src/
+├── App.tsx               # screen layout, keypad and history panel
+├── hooks/useCalculator.ts# calculator state machine
+├── lib/calculator.ts     # pure maths and number formatting
+└── components/ui/        # button primitives
+android/                  # Capacitor Android project
+scripts/                  # APK build, GitHub setup and icon scripts
+.github/workflows/        # release-apk.yml
 ```
 
-**Build → Generate Signed Bundle / APK** থেকে signed release APK তৈরি করুন।
+## বাংলায় দ্রুত শুরু
 
-## স্ক্রিপ্ট
+- **ফোনে ইনস্টল:** [Releases](https://github.com/Mostafijemon24/Calculator/releases/latest) পেজ থেকে `Calculator.apk` ডাউনলোড করে ইনস্টল করুন।
+- **ওয়েবে চালাতে:** `npm install` তারপর `npm run dev`, ব্রাউজারে `http://localhost:5173` খুলুন।
+- **APK বানাতে (Windows):** Android Studio ইনস্টল থাকলে `npm run android:apk` চালান।
+- **নতুন রিলিজ:** `v*` ট্যাগ push করলে GitHub Actions নিজেই APK বানিয়ে রিলিজে যুক্ত করবে।
 
-| কমান্ড | কাজ |
-|--------|-----|
-| `npm run dev` | ডেভ সার্ভার |
-| `npm run build` | প্রোডাকশন বিল্ড |
-| `npm run cap:sync` | বিল্ড + Capacitor সিঙ্ক |
-| `npm run android:apk` | Debug APK বিল্ড (Android SDK লাগবে) |
+## License
+
+Released under the [MIT License](LICENSE).
+
+---
+
+<div align="center">
+
+### Author
+
+**Md Mostafijur Rahman (Mostafij Emon)**<br>
+Lead Website Designer &amp; full-stack developer · Dhaka, Bangladesh
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-mostafijemon.com-0D152C?style=flat-square)](https://mostafijemon.com)
+[![GitHub](https://img.shields.io/badge/GitHub-Mostafijemon24-181717?style=flat-square&logo=github)](https://github.com/Mostafijemon24)
+[![Email](https://img.shields.io/badge/Email-hello%40mostafijemon.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:hello@mostafijemon.com)
+
+If this project is useful to you, please give it a ⭐. It helps other people find it.
+
+</div>
