@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/assets/banner.svg" alt="Calculator — a premium dark-mode calculator for Android, built with React and Capacitor" width="100%">
+  <img src=".github/assets/banner.jpg" alt="Calculator — a premium dark-mode calculator for Android, built with React and Capacitor" width="100%">
 </p>
 
 <h1 align="center">Calculator</h1>
